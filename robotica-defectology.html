@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>РобоКоррекция — инновационная методика для дефектологов</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0D1117;
+  --cream:#F5F0E8;
+  --accent:#2A6B4A;
+  --accent2:#C8410A;
+  --light-green:#E8F2EC;
+  --muted:#6B7280;
+  --border:#E0D8CC;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Geologica',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(245,240,232,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:400;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--accent);color:#fff;padding:10px 24px;border-radius:2px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:#1e5236}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:80px}
+.hero-left{padding:80px 48px 60px 80px;display:flex;flex-direction:column;justify-content:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--light-green);color:var(--accent);font-size:12px;font-weight:500;padding:6px 14px;border-radius:2px;margin-bottom:32px;width:fit-content;letter-spacing:.06em;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(44px,5vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;font-weight:300;color:var(--muted);line-height:1.7;max-width:460px;margin-bottom:48px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:16px 36px;border-radius:2px;font-size:15px;font-weight:500;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-primary:hover{background:#1e5236;transform:translateY(-1px)}
+.btn-ghost{color:var(--ink);font-size:14px;font-weight:400;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;transition:color .2s}
+.btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid var(--border)}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--ink)}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px;font-weight:300}
+
+.hero-right{position:relative;background:var(--ink);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%, rgba(42,107,74,0.35) 0%, transparent 60%)}
+.hero-visual{position:relative;z-index:1;padding:60px;width:100%;max-width:500px}
+.robot-card-big{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:32px;margin-bottom:16px;backdrop-filter:blur(8px)}
+.robot-card-big h3{font-family:'Playfair Display',serif;font-size:22px;color:#fff;margin-bottom:8px}
+.robot-card-big p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.6}
+.mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:16px}
+.mini-card-icon{font-size:20px;margin-bottom:8px;color:var(--accent);filter:brightness(1.6)}
+.mini-card-t{font-size:13px;font-weight:500;color:rgba(255,255,255,.85)}
+.mini-card-s{font-size:11px;color:rgba(255,255,255,.4);margin-top:3px}
+.floating-pill{position:absolute;top:20px;right:20px;background:var(--accent2);color:#fff;font-size:11px;font-weight:500;padding:6px 12px;border-radius:2px;letter-spacing:.06em;text-transform:uppercase}
+
+/* PROBLEM */
+.problem{padding:100px 80px;background:#fff;position:relative}
+.problem::before{content:'01';position:absolute;top:60px;right:80px;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;color:rgba(0,0,0,.04);line-height:1}
+.section-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:16px}
+.problem-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;max-width:520px;margin-bottom:48px}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.problem-item{padding:32px;border:1px solid var(--border);border-radius:2px;position:relative;overflow:hidden;transition:border-color .2s}
+.problem-item:hover{border-color:var(--accent)}
+.problem-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent2);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.problem-item:hover::before{transform:scaleX(1)}
+.problem-q{font-size:32px;font-family:'Playfair Display',serif;color:var(--accent2);opacity:.4;margin-bottom:12px}
+.problem-t{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.problem-b{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* SOLUTION */
+.solution{padding:100px 80px;background:var(--cream);position:relative}
+.solution::before{content:'02';position:absolute;top:60px;right:80px;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;color:rgba(0,0,0,.04);line-height:1}
+.solution-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.solution-left{}
+.solution-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;margin-bottom:24px}
+.solution-lead{font-size:16px;color:var(--muted);line-height:1.75;margin-bottom:40px;font-weight:300}
+.method-steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border);position:relative}
+.step:last-child{border-bottom:none}
+.step-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--accent);opacity:.6;min-width:24px;padding-top:2px}
+.step-body{}
+.step-t{font-size:15px;font-weight:500;margin-bottom:4px}
+.step-s{font-size:13px;color:var(--muted);line-height:1.6}
+
+.solution-right{background:var(--ink);border-radius:4px;padding:40px;position:sticky;top:100px}
+.solution-right h3{font-family:'Playfair Display',serif;font-size:24px;color:#fff;margin-bottom:8px}
+.solution-right p{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:28px;line-height:1.6}
+.result-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.result-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.75);line-height:1.55}
+.result-list li::before{content:'';width:16px;height:16px;border-radius:50%;background:var(--accent);display:block;flex-shrink:0;margin-top:1px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8l3.5 3.5L13 4.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.result-cta{display:block;margin-top:32px;background:var(--accent2);color:#fff;text-align:center;padding:14px;border-radius:2px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.result-cta:hover{background:#a33508}
+
+/* WHO */
+.who{padding:100px 80px;background:#fff}
+.who-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;margin-bottom:16px}
+.who-sub{font-size:16px;color:var(--muted);font-weight:300;max-width:560px;margin-bottom:64px;line-height:1.7}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.who-card{border-radius:4px;overflow:hidden}
+.who-card-head{padding:32px;background:var(--light-green);position:relative}
+.who-card:nth-child(2) .who-card-head{background:rgba(200,65,10,.08)}
+.who-card:nth-child(3) .who-card-head{background:rgba(13,17,23,.06)}
+.who-icon{font-size:36px;margin-bottom:12px;opacity:.7}
+.who-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink)}
+.who-card-body{padding:24px;border:1px solid var(--border);border-top:none}
+.who-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.who-list li{font-size:14px;color:var(--muted);line-height:1.55;padding-left:16px;position:relative}
+.who-list li::before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 80px;background:var(--ink);position:relative;overflow:hidden}
+.testimonials::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle, rgba(42,107,74,.2) 0%, transparent 70%)}
+.test-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:16px;filter:brightness(1.4)}
+.test-h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:700;color:#fff;margin-bottom:60px;max-width:500px;line-height:1.2}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.test-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:28px}
+.test-quote{font-size:14px;color:rgba(255,255,255,.7);line-height:1.75;margin-bottom:24px;font-style:italic;font-family:'Playfair Display',serif}
+.test-author{display:flex;gap:12px;align-items:center}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;flex-shrink:0}
+.test-name{font-size:14px;font-weight:500;color:#fff}
+.test-role{font-size:12px;color:rgba(255,255,255,.4);margin-top:2px}
+.test-stars{font-size:12px;color:#F5C042;letter-spacing:2px;margin-bottom:12px}
+
+/* MODULES */
+.modules{padding:100px 80px;background:var(--cream)}
+.modules::before{content:'03';position:absolute;top:60px;right:80px;font-family:'Playfair Display',serif;font-size:120px;font-weight:900;color:rgba(0,0,0,.04);line-height:1}
+.modules-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;margin-bottom:16px;line-height:1.1}
+.modules-sub{font-size:16px;color:var(--muted);font-weight:300;max-width:560px;margin-bottom:64px;line-height:1.7}
+.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--border)}
+.mod-item{background:var(--cream);padding:40px;transition:background .2s;cursor:default}
+.mod-item:hover{background:#fff}
+.mod-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--accent);opacity:.2;line-height:1;margin-bottom:16px}
+.mod-t{font-size:18px;font-weight:500;color:var(--ink);margin-bottom:8px}
+.mod-b{font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.mod-tags{display:flex;flex-wrap:wrap;gap:6px}
+.mod-tag{font-size:11px;padding:3px 10px;border-radius:2px;background:var(--light-green);color:var(--accent);font-weight:500}
+
+/* PRICING */
+.pricing{padding:100px 80px;background:#fff}
+.pricing-h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;margin-bottom:16px;line-height:1.1}
+.pricing-sub{font-size:16px;color:var(--muted);font-weight:300;max-width:560px;margin-bottom:64px;line-height:1.7}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.price-card{border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:box-shadow .2s}
+.price-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.price-card.featured{border-color:var(--accent);border-width:2px}
+.price-head{padding:32px 32px 24px;background:var(--cream)}
+.price-card.featured .price-head{background:var(--accent)}
+.price-badge{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+.price-card.featured .price-badge{color:rgba(255,255,255,.7)}
+.price-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.price-card.featured .price-name{color:#fff}
+.price-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.price-card.featured .price-desc{color:rgba(255,255,255,.6)}
+.price-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--ink);margin-top:20px;line-height:1}
+.price-card.featured .price-num{color:#fff}
+.price-period{font-size:13px;color:var(--muted);font-weight:300}
+.price-card.featured .price-period{color:rgba(255,255,255,.5)}
+.price-body{padding:28px 32px 32px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.price-features li{font-size:14px;color:var(--muted);line-height:1.5;padding-left:20px;position:relative}
+.price-features li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:600}
+.price-btn{display:block;width:100%;text-align:center;padding:14px;border-radius:2px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;border:1.5px solid var(--accent);color:var(--accent)}
+.price-btn:hover{background:var(--accent);color:#fff}
+.price-btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.price-btn.primary:hover{background:#a33508}
+
+/* FAQ */
+.faq{padding:100px 80px;background:var(--cream)}
+.faq-wrap{max-width:720px;margin:0 auto}
+.faq-h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:700;margin-bottom:48px;line-height:1.1}
+.faq-item{border-bottom:1px solid var(--border);padding:24px 0;cursor:pointer}
+.faq-q{font-size:16px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-icon{font-size:20px;color:var(--accent);flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{font-size:14px;color:var(--muted);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-top:16px}
+
+/* CTA FINAL */
+.cta-final{padding:120px 80px;background:var(--accent);text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;top:-60%;left:-20%;width:140%;height:200%;background:radial-gradient(ellipse at center, rgba(255,255,255,.07) 0%, transparent 60%)}
+.cta-final-h2{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,68px);font-weight:900;color:#fff;line-height:1.05;margin-bottom:24px;position:relative}
+.cta-final-h2 em{font-style:italic;opacity:.7}
+.cta-final-sub{font-size:17px;color:rgba(255,255,255,.7);font-weight:300;margin-bottom:48px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative}
+.cta-final-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-white{background:#fff;color:var(--accent);padding:18px 44px;border-radius:2px;font-size:16px;font-weight:600;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:18px 36px;border-radius:2px;font-size:15px;font-weight:400;text-decoration:none;transition:all .2s;display:inline-block}
+.btn-outline-w:hover{background:rgba(255,255,255,.1)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:48px 80px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.footer-logo{font-family:'Playfair Display',serif;font-size:18px;color:#fff;font-weight:700}
+.footer-logo span{color:var(--accent);filter:brightness(1.4)}
+.footer-copy{font-size:13px;color:rgba(255,255,255,.35)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.8)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-left>*{animation:fadeUp .6s ease both}
+.hero-badge{animation-delay:.1s}
+.hero-h1{animation-delay:.25s}
+.hero-sub{animation-delay:.4s}
+.hero-actions{animation-delay:.55s}
+.hero-stats{animation-delay:.7s}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-right{min-height:40vh}
+  .hero-left{padding:40px 24px 40px}
+  .problem,.solution,.who,.modules,.pricing,.faq,.testimonials,.cta-final{padding:60px 24px}
+  .problem-grid,.who-grid,.test-grid,.price-grid{grid-template-columns:1fr}
+  .solution-wrap{grid-template-columns:1fr;gap:40px}
+  .solution-right{position:static}
+  .mod-grid{grid-template-columns:1fr}
+  footer{padding:32px 24px;flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Робо<span>Коррекция</span></a>
+  <ul class="nav-links">
+    <li><a href="#method">Методика</a></li>
+    <li><a href="#modules">Модули</a></li>
+    <li><a href="#testimonials">Отзывы</a></li>
+    <li><a href="#pricing">Стоимость</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Получить доступ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">Инновационная методика 2024</div>
+    <h1 class="hero-h1">Роботы, которые<br><em>говорят</em> там,<br>где слова<br>не приходят</h1>
+    <p class="hero-sub">Первая системная методика применения робототехники в коррекционной работе с детьми — для дефектологов, логопедов и коррекционных центров.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">Начать обучение</a>
+      <a href="#method" class="btn-ghost">Узнать о методике</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">340+</div>
+        <div class="stat-label">специалистов прошли курс</div>
+      </div>
+      <div>
+        <div class="stat-num">87%</div>
+        <div class="stat-label">детей показывают прогресс за 3 мес.</div>
+      </div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">нозологических групп в программе</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <span class="floating-pill">Новый курс</span>
+    <div class="hero-visual">
+      <div class="robot-card-big">
+        <h3>РАС · ЗПР · ДЦП · ОНР</h3>
+        <p>Методика работает с широким спектром нарушений. Каждый протокол — отдельный, научно обоснованный.</p>
+      </div>
+      <div class="mini-cards">
+        <div class="mini-card">
+          <div class="mini-card-icon">🤖</div>
+          <div class="mini-card-t">Социальные роботы</div>
+          <div class="mini-card-s">NAO, Kaspar, Leka</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">🧱</div>
+          <div class="mini-card-t">Конструкторы</div>
+          <div class="mini-card-s">Lego, Магформерс</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">🎯</div>
+          <div class="mini-card-t">Протоколы занятий</div>
+          <div class="mini-card-s">Готовы к применению</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">📊</div>
+          <div class="mini-card-t">Диагностика</div>
+          <div class="mini-card-s">До и после</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-eyebrow">Проблема</div>
+  <h2 class="problem-h2">Классических методов становится недостаточно</h2>
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-q">&ldquo;</div>
+      <p class="problem-t">Ребёнок не вступает в контакт</p>
+      <p class="problem-b">Многие дети с РАС или тяжёлыми нарушениями речи не реагируют на традиционные стимулы. Специалист теряет точку входа.</p>
+    </div>
+    <div class="problem-item">
+      <div class="problem-q">&ldquo;</div>
+      <p class="problem-t">Низкая мотивация к занятиям</p>
+      <p class="problem-b">Карточки и тетради не удерживают внимание. Ребёнок отказывается работать, занятие срывается уже через 5 минут.</p>
+    </div>
+    <div class="problem-item">
+      <div class="problem-q">&ldquo;</div>
+      <p class="problem-t">Нет измеримого прогресса</p>
+      <p class="problem-b">Родители требуют результат. Специалист не может объективно показать динамику — ни себе, ни семье, ни центру.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="method">
+  <div class="solution-wrap">
+    <div class="solution-left">
+      <div class="section-eyebrow">Решение</div>
+      <h2 class="solution-h2">Методика РобоКоррекция</h2>
+      <p class="solution-lead">Пошаговая система, которая встраивает робототехнику в коррекционную практику — без лишнего оборудования и технических знаний.</p>
+      <div class="method-steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <div class="step-body">
+            <p class="step-t">Диагностика и подбор инструмента</p>
+            <p class="step-s">Определяем нозологию, уровень развития и выбираем оптимальный тип робота или конструктора для конкретного ребёнка.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <div class="step-body">
+            <p class="step-t">Вход через интерес к роботу</p>
+            <p class="step-s">Робот — мотиватор. Ребёнок сам тянется к нему. Это снимает сопротивление и создаёт контакт за первые 10 минут.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <div class="step-body">
+            <p class="step-t">Коррекционные задачи внутри игры</p>
+            <p class="step-s">Речь, моторика, социальные навыки, внимание — всё это отрабатывается незаметно, в процессе взаимодействия с роботом.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <div class="step-body">
+            <p class="step-t">Объективная фиксация результата</p>
+            <p class="step-s">Чек-листы, видеозапись, шкалы прогресса. Данные убеждают родителей и руководство центра.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="solution-right">
+      <h3>Что получает ребёнок</h3>
+      <p>Среднестатистическая динамика за 3 месяца по методике</p>
+      <ul class="result-list">
+        <li>Расширение активного словаря на 40–80 слов (ОНР 1–2)</li>
+        <li>Снижение тревоги и стереотипий при РАС (наблюдается у 78%)</li>
+        <li>Формирование зрительно-моторной координации при ДЦП</li>
+        <li>Улучшение концентрации внимания до 15–20 минут (ЗПР)</li>
+        <li>Появление инициативного общения с роботом и специалистом</li>
+        <li>Перенос навыков в повседневную жизнь (по отчётам родителей)</li>
+      </ul>
+      <a href="#pricing" class="result-cta">Получить полную программу →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="section-eyebrow">Для кого</div>
+  <h2 class="who-h2">Методика подходит вам, если вы…</h2>
+  <p class="who-sub">Мы разработали три отдельных трека — для каждого специалиста своя глубина и своя точка применения.</p>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-card-head">
+        <div class="who-icon">🧠</div>
+        <h3 class="who-title">Дефектолог</h3>
+      </div>
+      <div class="who-card-body">
+        <ul class="who-list">
+          <li>Работаете с детьми с ЗПР, РАС, интеллектуальными нарушениями</li>
+          <li>Ищете новый мотивационный инструмент</li>
+          <li>Хотите объективно показывать динамику родителям</li>
+          <li>Нужны готовые протоколы занятий, а не теория</li>
+        </ul>
+      </div>
+    </div>
+    <div class="who-card">
+      <div class="who-card-head">
+        <div class="who-icon">🗣️</div>
+        <h3 class="who-title">Логопед</h3>
+      </div>
+      <div class="who-card-body">
+        <ul class="who-list">
+          <li>Ведёте детей с ОНР, дизартрией, алалией</li>
+          <li>Ребёнок отказывается выполнять упражнения</li>
+          <li>Хотите встроить робота в артикуляционную гимнастику</li>
+          <li>Планируете расширить услуги и повысить чек</li>
+        </ul>
+      </div>
+    </div>
+    <div class="who-card">
+      <div class="who-card-head">
+        <div class="who-icon">🏢</div>
+        <h3 class="who-title">Коррекционный центр</h3>
+      </div>
+      <div class="who-card-body">
+        <ul class="who-list">
+          <li>Хотите выделиться среди конкурентов</li>
+          <li>Планируете обучить команду новой методике</li>
+          <li>Ищете аргументы для родителей в пользу вашего центра</li>
+          <li>Нужен методический пакет с лицензией на использование</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="test-eyebrow">Отзывы</div>
+  <h2 class="test-h2">Говорят специалисты, которые уже работают по методике</h2>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">«Я скептически относилась к любой робототехнике. Но уже после второго занятия мальчик с РАС начал самостоятельно подходить к роботу и давать ему команды. До этого — два года молчания.»</p>
+      <div class="test-author">
+        <div class="test-avatar">ИС</div>
+        <div>
+          <p class="test-name">Ирина Смирнова</p>
+          <p class="test-role">Дефектолог, Санкт-Петербург · 14 лет стажа</p>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">«Мы добавили роботизированный модуль в работу логопедов — за квартал записи выросли на 35%. Родители сами просят именно эти занятия. Это стало нашим конкурентным преимуществом.»</p>
+      <div class="test-author">
+        <div class="test-avatar">АК</div>
+        <div>
+          <p class="test-name">Анна Ковалёва</p>
+          <p class="test-role">Директор центра «Речевой мир», Москва</p>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">«Протоколы занятий — это золото. Не нужно ничего придумывать. Скачал, подготовился за 20 минут, провёл. Ребёнок с дизартрией впервые выговорил [р] именно на занятии с роботом.»</p>
+      <div class="test-author">
+        <div class="test-avatar">МП</div>
+        <div>
+          <p class="test-name">Михаил Петров</p>
+          <p class="test-role">Логопед, Екатеринбург · работает с 5–12 лет</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules" id="modules">
+  <div class="section-eyebrow">Программа</div>
+  <h2 class="modules-h2">Что входит в методику</h2>
+  <p class="modules-sub">8 модулей, которые последовательно выстраивают вашу практику — от теоретической базы до готовых занятий.</p>
+  <div class="mod-grid">
+    <div class="mod-item">
+      <div class="mod-num">01</div>
+      <p class="mod-t">Основы нейронауки и роботерапии</p>
+      <p class="mod-b">Почему мозг ребёнка с нарушениями откликается на роботов. Научные исследования, механизмы, доказательная база.</p>
+      <div class="mod-tags"><span class="mod-tag">Теория</span><span class="mod-tag">Нейронаука</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">02</div>
+      <p class="mod-t">Подбор оборудования без лишних затрат</p>
+      <p class="mod-b">Какие роботы и конструкторы реально работают. Что можно купить за 5000 рублей, а что требует бюджета. Альтернативы дорогим системам.</p>
+      <div class="mod-tags"><span class="mod-tag">Практика</span><span class="mod-tag">Оборудование</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">03</div>
+      <p class="mod-t">Протоколы для РАС</p>
+      <p class="mod-b">12 готовых сценариев занятий. Вход в контакт, развитие совместного внимания, социальные скрипты, снижение тревоги.</p>
+      <div class="mod-tags"><span class="mod-tag">РАС</span><span class="mod-tag">Готовые занятия</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">04</div>
+      <p class="mod-t">Протоколы для ОНР и логопедии</p>
+      <p class="mod-b">Артикуляция, автоматизация звуков, связная речь — всё через взаимодействие с роботом. 10 сценариев с видеопримерами.</p>
+      <div class="mod-tags"><span class="mod-tag">ОНР</span><span class="mod-tag">Логопедия</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">05</div>
+      <p class="mod-t">Протоколы для ЗПР</p>
+      <p class="mod-b">Когнитивные упражнения, внимание, память, планирование. Как встроить конструктор в коррекционно-развивающее занятие.</p>
+      <div class="mod-tags"><span class="mod-tag">ЗПР</span><span class="mod-tag">Когниция</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">06</div>
+      <p class="mod-t">Диагностика и оценка прогресса</p>
+      <p class="mod-b">Чек-листы, шкалы, видеоанализ. Как фиксировать результат так, чтобы родители и руководство видели динамику.</p>
+      <div class="mod-tags"><span class="mod-tag">Диагностика</span><span class="mod-tag">Отчётность</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">07</div>
+      <p class="mod-t">Работа с родителями</p>
+      <p class="mod-b">Как объяснить ценность методики. Скрипты разговора, презентации для родительского собрания, ответы на частые возражения.</p>
+      <div class="mod-tags"><span class="mod-tag">Коммуникация</span><span class="mod-tag">Продажи</span></div>
+    </div>
+    <div class="mod-item">
+      <div class="mod-num">08</div>
+      <p class="mod-t">Масштабирование в центре</p>
+      <p class="mod-b">Как обучить команду, выстроить методический кабинет, создать уникальное предложение для родителей в вашем регионе.</p>
+      <div class="mod-tags"><span class="mod-tag">Для центров</span><span class="mod-tag">Бизнес</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-eyebrow">Стоимость</div>
+  <h2 class="pricing-h2">Выберите свой формат</h2>
+  <p class="pricing-sub">Три пути освоения методики — от самостоятельного обучения до полного внедрения в центр с методической поддержкой.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-head">
+        <div class="price-badge">Старт</div>
+        <h3 class="price-name">Самостоятельный</h3>
+        <p class="price-desc">Для специалистов, которые хотят освоить методику в своём темпе</p>
+        <div class="price-num">200 000 ₽</div>
+        <div class="price-period">единоразово · бессрочный доступ</div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>8 видеомодулей (6+ часов)</li>
+          <li>25 готовых протоколов занятий</li>
+          <li>Чек-листы и диагностические шкалы</li>
+          <li>Закрытый Telegram-чат участников</li>
+          <li>Удостоверение о повышении квалификации</li>
+        </ul>
+        <a href="#" class="price-btn">Выбрать тариф</a>
+      </div>
+    </div>
+
+    <div class="price-card featured">
+      <div class="price-head">
+        <div class="price-badge">Популярный выбор</div>
+        <h3 class="price-name">С наставником</h3>
+        <p class="price-desc">Разбор ваших случаев, обратная связь, внедрение под контролем эксперта</p>
+        <div class="price-num">300 000 ₽</div>
+        <div class="price-period">включая 4 сессии с наставником</div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>Всё из тарифа «Самостоятельный»</li>
+          <li>4 индивидуальные онлайн-сессии (60 мин.)</li>
+          <li>Разбор 2 ваших реальных случаев</li>
+          <li>Адаптация протоколов под вашу практику</li>
+          <li>Приоритетная поддержка 3 месяца</li>
+          <li>Сертификат методиста РобоКоррекции</li>
+        </ul>
+        <a href="#" class="price-btn primary">Выбрать тариф</a>
+      </div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-head">
+        <div class="price-badge">Для центров</div>
+        <h3 class="price-name">Корпоративный</h3>
+        <p class="price-desc">Обучение всей команды + методический пакет с лицензией</p>
+        <div class="price-num">от 500 000 ₽</div>
+        <div class="price-period">от 3 специалистов · корпоративная лицензия</div>
+      </div>
+      <div class="price-body">
+        <ul class="price-features">
+          <li>Обучение до 3 специалистов</li>
+          <li>Выездной или онлайн-воркшоп (4 часа)</li>
+          <li>Корпоративная лицензия на материалы</li>
+          <li>Брендированные шаблоны для родителей</li>
+          <li>Консультация по подбору оборудования</li>
+          <li>Год методической поддержки команды</li>
+        </ul>
+        <a href="#" class="price-btn">Обсудить условия</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-wrap">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="faq-h2">Частые вопросы</h2>
+
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Нужно ли иметь техническое образование, чтобы работать с роботами? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Нет. Методика разработана специально для педагогов без технической подготовки. Все роботы и конструкторы, которые мы используем, работают по принципу «включил и работай». Максимум, что потребуется — зарядить устройство и нажать одну кнопку.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Какое оборудование нужно купить и сколько это стоит? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Мы показываем решения с разным бюджетом. Минимальный старт — от 3 000 рублей (конструкторы). Полноценная роботизированная программа — от 25 000 рублей. В курсе есть детальный гайд по оборудованию с ссылками на проверенных поставщиков.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Подойдёт ли методика для детей с тяжёлыми нарушениями? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Да. Методика имеет протоколы для разного уровня функционирования — от детей с минимальной речевой активностью до детей с умеренными нарушениями. Для каждой группы подобран свой тип взаимодействия с роботом.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Даётся ли документ о повышении квалификации? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Да. По окончании курса выдаётся удостоверение о повышении квалификации установленного образца (72 часа). Документ соответствует требованиям ФГОС и принимается во всех образовательных учреждениях РФ.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Как долго проходит обучение? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Доступ к материалам — бессрочный. В среднем специалисты проходят видеокурс за 2–3 недели в режиме 1–2 часа в день. Первые занятия с детьми по протоколам можно проводить уже после 3-го модуля.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Есть ли возврат, если методика не подойдёт? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Да, в течение 14 дней после покупки мы возвращаем полную стоимость без вопросов. За это время вы успеете пройти первые 3 модуля и провести пробное занятие.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="cta-final-h2">Ваши дети готовы.<br><em>Вы готовы?</em></h2>
+  <p class="cta-final-sub">Пока вы читаете это, коллеги в других городах уже проводят занятия, которые дети просят повторить. Присоединяйтесь.</p>
+  <div class="cta-final-actions">
+    <a href="#pricing" class="btn-white">Выбрать тариф и начать</a>
+    <a href="mailto:info@robokorrekciya.ru" class="btn-outline-w">Написать с вопросом</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Робо<span>Коррекция</span></div>
+  <div class="footer-links">
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Оферта</a>
+    <a href="#">Контакты</a>
+  </div>
+  <div class="footer-copy">© 2024 РобоКоррекция. Все права защищены.</div>
+</footer>
+
+<script>
+function toggleFaq(el){
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)el.classList.add('open');
+}
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.problem-item,.who-card,.test-card,.mod-item,.price-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(24px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
